@@ -1,0 +1,33 @@
+product_id,product_name,category,price,quantity
+1,Laptop,Electronics,1200,5
+2,Monitor,Electronics,350,10
+3,Desk,Furniture,450,8
+4,Chair,Furniture,200,15
+5,Notebook,Stationery,10,50
+6,Keyboard,Electronics,80,20
+7,Mouse,Electronics,25,30
+8,Bookshelf,Furniture,250,12
+9,Pen,Stationery,5,100
+10,Printer,Electronics,300,10
+11,Webcam,electronics,65,18
+12,Standing Desk,Furniture,550,7
+13,Marker,Stationery,,40
+14,Headphones, Electronics ,90,25
+15,Filing Cabinet,Furniture,180,
+16,Stapler,Stationery,12,35
+17,USB Hub,Electronics,35,22
+18,Office Lamp,Furniture,45,16
+19,Folder,Stationery,3,80
+20,Tablet,Electronics,600,9
+21,Paper Clips,stationery,2,120
+22,Whiteboard,Furniture,110,6
+23,Speaker,Electronics,-45,12
+24,Calculator,Electronics,20,14
+25,Envelope,Stationery,4,60
+26,Desk Organizer,,25,19
+27,Scanner,Electronics,220,4
+28,Office Stool,Furniture,75,-3
+29,Highlighter,Stationery,invalid,45
+30,Projector,Electronics,850,3
+6,Keyboard,Electronics,80,20
+13,Marker,Stationery,,40
