@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Inventory Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Product Inventory Dashboard</h1>
+        <p class="subtitle">DAB111-26F-009 &mdash; Intro to Python Programming</p>
+
+        <form action="/records" method="get" class="button-form">
+            <button type="submit" class="btn-show">Show Records</button>
+        </form>
+
+        {% if show_records %}
+            {% if records %}
+                <section class="table-section">
+                    <h2>Products ({{ records|length }} records)</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>product_id</th>
+                                    <th>product_name</th>
+                                    <th>category</th>
+                                    <th>price</th>
+                                    <th>quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in records %}
+                                <tr>
+                                    <td>{{ row['product_id'] }}</td>
+                                    <td>{{ row['product_name'] }}</td>
+                                    <td>{{ row['category'] }}</td>
+                                    <td>${{ "%.2f"|format(row['price']) }}</td>
+                                    <td>{{ row['quantity'] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="chart-section">
+                    <h2>Total Quantity by Category</h2>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </section>
+
+                <script>
+                    const ctx = document.getElementById('categoryChart').getContext('2d');
+                    const chartLabels = {{ chart_labels | tojson }};
+                    const chartValues = {{ chart_values | tojson }};
+
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: chartLabels,
+                            datasets: [{
+                                label: 'Total Quantity in Stock',
+                                data: chartValues,
+                                backgroundColor: [
+                                    'rgba(37, 99, 235, 0.75)',
+                                    'rgba(16, 185, 129, 0.75)',
+                                    'rgba(245, 158, 11, 0.75)',
+                                    'rgba(139, 92, 246, 0.75)',
+                                    'rgba(239, 68, 68, 0.75)'
+                                ],
+                                borderColor: [
+                                    'rgba(37, 99, 235, 1)',
+                                    'rgba(16, 185, 129, 1)',
+                                    'rgba(245, 158, 11, 1)',
+                                    'rgba(139, 92, 246, 1)',
+                                    'rgba(239, 68, 68, 1)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'Quantity'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Category'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                </script>
+            {% else %}
+                <p class="empty-message">No records found.</p>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
