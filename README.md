@@ -1,6 +1,6 @@
 # Data Analytics Project
 
-This repository contains the Week 1 exploratory data analysis and Week 2 data cleaning and SQLite database integration deliverables for the Product Inventory dataset.
+This repository contains the Week 1 exploratory data analysis, Week 2 data cleaning and SQLite database integration, and Week 3 Flask web application deliverables for the **Product Inventory** dataset (Course: **DAB111-26F-009**, Intro to Python Programming, St. Clair College).
 
 ## Repository Structure
 
@@ -13,11 +13,20 @@ Data-Analytics-Project/
 │   └── data_cleaning_week_2.ipynb
 ├── database/
 │   └── project.db
+├── website/
+│   ├── app.py
+│   ├── static/
+│   │   └── style.css
+│   └── templates/
+│       └── index.html
+├── screenshots/
 ├── README.md
 └── requirements.txt
 ```
 
-## Selected Columns (5 Columns)
+## Dataset Source & Selected Columns (5 Columns)
+
+- **Source:** `data_preprocessing/original_dataset.csv` (32 rows) -> cleaned into `data_preprocessing/cleaned_dataset.csv` (28 rows).
 
 | Column | Description | Reason for Selection |
 |---|---|---|
@@ -38,10 +47,10 @@ Data-Analytics-Project/
 - Imputed missing `quantity` (`product_id` `15`) as `0`.
 - Removed 2 records with invalid negative values (`product_id` `23` with `price = -45` and `product_id` `28` with `quantity = -3`).
 
-## SQLite Database Schema
+## SQLite Database Structure
 
 - **Database:** `database/project.db`
-- **Table:** `products`
+- **Table:** `products` (28 rows)
 
 | Column | SQLite Type | Constraints |
 |---|---|---|
@@ -51,10 +60,37 @@ Data-Analytics-Project/
 | `price` | `REAL` | `NOT NULL CHECK (price >= 0)` |
 | `quantity` | `INTEGER` | `NOT NULL CHECK (quantity >= 0)` |
 
+## Week 3 Web Application Features
+
+- **Home Page (`/`):** Displays the dashboard title and a single **Show Records** button (`GET /records`).
+- **Records & Visualization (`/records`):**
+  - Connects to `database/project.db` in read-only mode (`?mode=ro`).
+  - Queries all 28 rows from `products` and renders them in a styled HTML table (with `"No records found."` fallback if empty).
+  - Aggregates `SUM(quantity)` grouped by `category` and renders an embedded **Chart.js** bar chart.
+
+## Dependencies
+
+- `flask`
+- `pandas`
+- `jupyter`
+
 ## How to Run
 
 1. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-2. Open and run `data_preprocessing/data_exploration_week_1.ipynb` and `data_preprocessing/data_cleaning_week_2.ipynb` in order.
+2. Run the Flask web application:
+   ```bash
+   python website/app.py
+   ```
+3. Open `http://127.0.0.1:5000` in your browser and click **Show Records**.
+
+## Screenshots
+
+- Home page (before clicking **Show Records**): `screenshots/home.png`
+- Records table and Chart.js bar graph (after clicking **Show Records**): `screenshots/records.png`
+
+## Contributors
+
+- DAB111-26F-009 Student
